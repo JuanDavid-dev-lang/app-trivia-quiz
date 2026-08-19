@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivia Quiz App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>🧠 Trivia Quiz</h1>
+      <p class="subtitle">Pon a prueba tus conocimientos</p>
+    </header>
+
+    <main class="card" id="card">
+
+      <!-- Pantalla de configuración -->
+      <section id="screen-config" class="screen">
+        <h2>Configura tu partida</h2>
+
+        <div class="field">
+          <label for="amount">Número de preguntas</label>
+          <select id="amount">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="difficulty">Dificultad</label>
+          <select id="difficulty">
+            <option value="any" selected>Cualquiera</option>
+            <option value="easy">Fácil</option>
+            <option value="medium">Media</option>
+            <option value="hard">Difícil</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="category">Categoría</label>
+          <select id="category">
+            <option value="0" selected>Cualquiera</option>
+            <option value="9">Conocimiento general</option>
+            <option value="17">Ciencia y naturaleza</option>
+            <option value="15">Videojuegos</option>
+          </select>
+        </div>
+
+        <div class="field high-score" id="high-score-box">
+          <span>🏆 Mejor puntaje: <strong id="high-score-value">0</strong></span>
+        </div>
+
+        <button id="btn-start" class="btn btn-primary">Comenzar</button>
+      </section>
+
+      <!-- Pantalla de carga -->
+      <section id="screen-loading" class="screen hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Cargando preguntas...</p>
+      </section>
+
+      <!-- Pantalla de error -->
+      <section id="screen-error" class="screen hidden">
+        <p class="error-icon">⚠️</p>
+        <p id="error-message">Ocurrió un error al cargar las preguntas.</p>
+        <button id="btn-retry" class="btn btn-primary">Reintentar</button>
+        <button id="btn-back-config" class="btn btn-secondary">Volver a configuración</button>
+      </section>
+
+      <!-- Pantalla de la pregunta -->
+      <section id="screen-quiz" class="screen hidden">
+        <div class="progress-info">
+          <span id="progress-text">Pregunta 1 de 10</span>
+          <span id="score-text">Puntaje: 0</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+
+        <div class="question-meta">
+          <span id="question-category" class="badge"></span>
+          <span id="question-difficulty" class="badge"></span>
+        </div>
+
+        <h2 id="question-text" class="question-text"></h2>
+
+        <div id="options-list" class="options-list"></div>
+
+        <button id="btn-next" class="btn btn-primary hidden">Siguiente</button>
+      </section>
+
+      <!-- Pantalla de resultados -->
+      <section id="screen-results" class="screen hidden">
+        <h2>¡Partida terminada!</h2>
+        <p class="result-score" id="result-score">0 / 0</p>
+        <p class="result-percent" id="result-percent">0%</p>
+        <p class="result-highscore" id="result-highscore"></p>
+        <button id="btn-play-again" class="btn btn-primary">Jugar de nuevo</button>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Preguntas provistas por <a href="https://opentdb.com" target="_blank" rel="noopener noreferrer">Open Trivia Database</a></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
